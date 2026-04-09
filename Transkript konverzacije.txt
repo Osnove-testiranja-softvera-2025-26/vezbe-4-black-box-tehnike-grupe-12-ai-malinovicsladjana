@@ -1,0 +1,36 @@
+Transkript konverzacije
+Korisnik: treba mi pomoc za sledeci zadatak koji radim na predmetu Osnove testiranja softvera, saljem ti tekst kako glasi: Kompanija za prodaju IT opreme putem poste naplacuje postarinu i pakovanje na sledeci nacin: 195 za sve porudzbine vrednosti do 1500 i 295 za sve poruzdbine vrednosti preko 1500 a do 5000, dok je za porudzbine preko 5000 postarina i pakovanje besplatno. treba da mi definises validne i nevalidne klase ekvivalencije, njihove predstavnike i ocekivane izlaze. koristi standardnu QA terminologiju. budi tacan i precizan prilikom izrade resenja zadatka. napisi mi resenje ovog zadatka u obliku Markdown tabele, gde su kolone validne i nevalidne klase, a redovi ulazi, izlazi, predstavnici .
+
+Asistent: Naravno! (Analiza i prva verzija tabele sa tri validne i jednom nevalidnom klasom).
+
+Korisnik: zelela bih da dodas jos dve nevalidne klase, ovo ostalo je sve u redu, bravo
+
+Asistent: Hvala! (Dopunjena tabela sa ukupno tri nevalidne klase: negativne vrednosti, nenumerički karakteri i prazno polje, uz dodatna QA objašnjenja).
+
+# Rešenje zadatka: Klase ekvivalencije za obračun poštarine
+
+## Tekst zadatka
+Kompanija za prodaju IT opreme putem poste naplacuje postarinu i pakovanje na sledeci nacin: 
+* 195 za sve porudzbine vrednosti do 1500
+* 295 za sve poruzdbine vrednosti preko 1500 a do 5000
+* Besplatno za porudzbine preko 5000
+
+## Tabela klasa ekvivalencije
+
+| Parametar | Validna klasa 1 | Validna klasa 2 | Validna klasa 3 | Nevalidna klasa 1 | Nevalidna klasa 2 | Nevalidna klasa 3 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Opis klase** | Porudžbine do 1500 (uključujući 1500) | Porudžbine preko 1500 do 5000 | Porudžbine preko 5000 | Vrednosti nula ili manje od nule | Nenumerički karakteri (Slova/Simboli) | Prazno polje (Null/Empty) |
+| **Ulazi (Opseg)** | $0 < x \le 1500$ | $1500 < x \le 5000$ | $x > 5000$ | $x \le 0$ | "ABC", "@#$%" | Bez unosa |
+| **Predstavnici** | 750 | 3000 | 6000 | -500 | "Test123" | null |
+| **Očekivani izlazi** | 195 | 295 | 0 (Besplatno) | Error / Invalid Input | Error / Format Error | Error / Required Field |
+
+---
+
+## QA Analiza i Terminologija
+
+1. **Equivalence Partitioning (Podela na klase ekvivalencije):** Tehnika "crne kutije" (black-box) kojom delimo ulazne podatke u grupe za koje se očekuje da će ih sistem obraditi na isti način.
+2. **Validne klase:** Skupovi podataka koji pokrivaju specifikovane poslovne zahteve (tri nivoa cena poštarine).
+3. **Nevalidne klase:** Skupovi podataka koji testiraju otpornost sistema na pogrešne unose (negativni brojevi, pogrešan tip podataka i prazna polja).
+4. **Expected Output (Očekivani izlaz):** Rezultat koji test model predviđa na osnovu specifikacije, a koji se upoređuje sa stvarnim rezultatom tokom testiranja.
+
+**Preporuka za dalje testiranje:** Pored ovih klasa, neophodno je uraditi i **BVA (Boundary Value Analysis)** na kritičnim tačkama: 1500, 1501, 5000 i 5001 kako bi se osiguralo da su granični uslovi ispravno implementirani.
